@@ -6,7 +6,7 @@
 /*   By: erzhuo <erzhuo@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/20 23:06:28 by erzhuo            #+#    #+#             */
-/*   Updated: 2025/12/20 23:22:31 by erzhuo           ###   ########.fr       */
+/*   Updated: 2026/01/04 15:18:39 by erzhuo           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,9 @@ static int	ft_formats(va_list args, char format)
 	if (format == 'u')
 		return (ft_putunsigned(va_arg(args, unsigned int)));
 	if (format == 'x')
-		return (ft_puthex(va_arg(args, unsigned long), "0123456789abcdef"));
+		return (ft_puthex(va_arg(args, unsigned int), "0123456789abcdef"));
 	if (format == 'X')
-		return (ft_puthex(va_arg(args, unsigned long), "0123456789ABCDEF"));
+		return (ft_puthex(va_arg(args, unsigned int), "0123456789ABCDEF"));
 	if (format == 'p')
 		return (ft_putptr(va_arg(args, unsigned long)));
 	if (format == '%')
@@ -40,6 +40,8 @@ int	ft_printf(const char *format, ...)
 
 	count = 0;
 	va_start(args, format);
+	if (!format)
+		return (-1);
 	while (*format)
 	{
 		if (*format == '%')
